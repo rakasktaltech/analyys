@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_A1_MajasiseneAnaluus" targetNamespace="http://kul.ee/bpmn/uuringud" exporter="KuM uuringute protsessimudel (Claude)" exporterVersion="2.0">
+  <dataStore id="DS_SRC" name="Andmeallikad (registrid, SA, küsitlused)" isUnlimited="true"/>
+  <dataStore id="DS_REPO" name="Koodivaramu* (skriptid, versioonihaldus)" isUnlimited="true"/>
+  <category id="Cat_TeineAnalyytik" name="Teine analüütik">
+    <categoryValue id="CV_Grp_Vahekontroll" value="Teine analüütik · vahekontroll"/>
+    <categoryValue id="CV_Grp_Retsensioon" value="Teine analüütik · retsensioon"/>
+  </category>
+  <collaboration id="Collab_Process_A1_MajasiseneAnaluus">
+    <participant id="Pool_Process_A1_MajasiseneAnaluus" name="Kultuuriministeerium — majasisene analüüs" processRef="Process_A1_MajasiseneAnaluus"/>
+  </collaboration>
+  <process id="Process_A1_MajasiseneAnaluus" name="A1. Majasisene analüüs (TO-BE, tase 1)" isExecutable="false" processType="None">
+    <documentation>KuM majasisese analüüsi tööprotsess. Algab ühise alguse (Ü1) teostusotsusest ja jätkub vastuvõtu järel ühise lõpuga (Ü2). Kiirel rajal jäävad ära vahekontroll (KV4) ja vahetulemuste arutelu. Versioon 4.1, 08.12.2026.</documentation>
+    <laneSet id="LaneSet_1">
+      <lane id="L_TELLIJA" name="Tellija (juhtrühm)">
+        <documentation>nõunik, osakonnajuht, asekantsler; täisrajal juhtrühm</documentation>
+        <flowNodeRef>TK</flowNodeRef>
+        <flowNodeRef>XK</flowNodeRef>
+        <flowNodeRef>TF</flowNodeRef>
+        <flowNodeRef>XTF</flowNodeRef>
+        <flowNodeRef>VV</flowNodeRef>
+        <flowNodeRef>XA</flowNodeRef>
+      </lane>
+      <lane id="L_ANALYYTIK" name="Analüütik">
+        <documentation>tegija ja teine analüütik (raamitud sammud)</documentation>
+        <flowNodeRef>S</flowNodeRef>
+        <flowNodeRef>UP</flowNodeRef>
+        <flowNodeRef>AD</flowNodeRef>
+        <flowNodeRef>XT1</flowNodeRef>
+        <flowNodeRef>VK</flowNodeRef>
+        <flowNodeRef>XVK</flowNodeRef>
+        <flowNodeRef>AA</flowNodeRef>
+        <flowNodeRef>XT2</flowNodeRef>
+        <flowNodeRef>RP</flowNodeRef>
+        <flowNodeRef>RT</flowNodeRef>
+        <flowNodeRef>XR</flowNodeRef>
+        <flowNodeRef>E</flowNodeRef>
+      </lane>
+    </laneSet>
+    <dataObject id="DO_TTK" name="Tööplaan ja teostusotsus (kinnitatud)"/>
+    <dataObject id="DO_UPL" name="Uuringuplaan (osa A põhimõistetega; täisrajal osa B)"/>
+    <dataObject id="DO_DL" name="Andmeloa taotlus ja otsus (vajadusel AKI kooskõlastus)"/>
+    <dataObject id="DO_ADK" name="Andmestik, töötlusskriptid, kvaliteediraport"/>
+    <dataObject id="DO_KM" name="Kontrolli märkused"/>
+    <dataObject id="DO_AT" name="Analüüsi tulemused (agregeeritud)"/>
+    <dataObject id="DO_ET" name="Vahetulemused, juhtrühma otsused"/>
+    <dataObject id="DO_RA" name="Analüüsi väljund (raport)"/>
+    <dataObject id="DO_VO" name="Vastuvõtuotsus"/>
+    <dataObjectReference id="R01" name="Tööplaan ja teostusotsus (kinnitatud)" dataObjectRef="DO_TTK"/>
+    <dataObjectReference id="R02" name="Uuringuplaan (osa A põhimõistetega; täisrajal osa B)" dataObjectRef="DO_UPL"/>
+    <dataObjectReference id="R03" name="Andmeloa taotlus ja otsus (vajadusel AKI kooskõlastus)" dataObjectRef="DO_DL"/>
+    <dataObjectReference id="R04" name="Andmestik, töötlusskriptid, kvaliteediraport" dataObjectRef="DO_ADK"/>
+    <dataStoreReference id="R05" name="Andmeallikad (registrid, SA, küsitlused)" dataStoreRef="DS_SRC"/>
+    <dataObjectReference id="R06" name="Kontrolli märkused" dataObjectRef="DO_KM"/>
+    <dataObjectReference id="R07" name="Analüüsi tulemused (agregeeritud)" dataObjectRef="DO_AT"/>
+    <dataObjectReference id="R08" name="Vahetulemused, juhtrühma otsused" dataObjectRef="DO_ET"/>
+    <dataObjectReference id="R09" name="Analüüsi väljund (raport)" dataObjectRef="DO_RA"/>
+    <dataStoreReference id="R10" name="Koodivaramu* (skriptid, versioonihaldus)" dataStoreRef="DS_REPO"/>
+    <dataObjectReference id="R11" name="Kontrolli märkused" dataObjectRef="DO_KM"/>
+    <dataObjectReference id="R12" name="Vastuvõtuotsus" dataObjectRef="DO_VO"/>
+    <startEvent id="S" name="Teostusotsus: majasisene analüüs (joonis Ü1)">
+      <documentation>Algab ühise alguse (Ü1) teostusotsusest. Sisend: lähteülesanne, tööplaan ja teostusotsus, eelkontrolli otsus ja tingimused, rada.</documentation>
+      <outgoing>F_S_UP</outgoing>
+    </startEvent>
+    <task id="UP" name="Koosta uuringuplaan (osa A põhimõistetega; täisrajal osa B)">
+      <documentation>Roll: Analüütik. Üks dokument kahes osas. Osa A (kokkulepe tellijaga): eesmärk, uurimisküsimused, põhimõisted (SelectZero ärisõnastikust või uued, tellija ja analüütik määravad), tulemuse kasutus, andmeallikad ja eelkontrolli tingimused, väljundid, ajakava, vastuvõtukriteeriumid. Osa B (analüüsi teostus): tunnused, töötlusahel, meetodid, kvaliteedikontrollid, valideerimine, väljundite maketid. Kiirel rajal ei ole osa B kohustuslik. Sisend: Tööplaan ja teostusotsus (kinnitatud). Väljund: Uuringuplaan (osa A põhimõistetega; täisrajal osa B). [Agent] M365 Copilot agent koostab või kontrollib dokumenti juhiste, malli ja kontrollnimekirja järgi; andmeid ei töötle; tulemuse kinnitab inimene (kavandatav). Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_S_UP</incoming>
+      <incoming>F_XK_UP</incoming>
+      <outgoing>F_UP_TK</outgoing>
+      <ioSpecification>
+        <dataInput id="UP_in_R01" name="Tööplaan ja teostusotsus (kinnitatud)"/>
+        <dataOutput id="UP_out_R02" name="Uuringuplaan (osa A põhimõistetega; täisrajal osa B)"/>
+        <inputSet>
+          <dataInputRefs>UP_in_R01</dataInputRefs>
+        </inputSet>
+        <outputSet>
+          <dataOutputRefs>UP_out_R02</dataOutputRefs>
+        </outputSet>
+      </ioSpecification>
+      <dataInputAssociation id="DIA_R01"><sourceRef>R01</sourceRef><targetRef>UP_in_R01</targetRef></dataInputAssociation>
+      <dataOutputAssociation id="DOA_R02"><sourceRef>UP_out_R02</sourceRef><targetRef>R02</targetRef></dataOutputAssociation>
+    </task>
+    <task id="TK" name="Kinnita uuringuplaani osa A">
+      <documentation>Roll: Tellija (juhtrühm). Tellija kinnitab osa A. Osa B muudatused ei vaja uut kinnitust, kui osa A ei muutu. [KV3] Kvaliteedivärav: Uuringuplaani osa A kinnitus (tellija). Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_UP_TK</incoming>
+      <outgoing>F_TK_XK</outgoing>
+    </task>
+    <exclusiveGateway id="XK" name="Osa A kinnitatud?" gatewayDirection="Diverging">
+      <incoming>F_TK_XK</incoming>
+      <outgoing>F_XK_UP</outgoing>
+      <outgoing>F_XK_AD</outgoing>
+    </exclusiveGateway>
+    <task id="AD" name="Hangi andmed (load, vajadusel AKI), koosta töötlusskriptid">
+      <documentation>Roll: Analüütik. Andmeloa taotlus esitatakse siis, kui metoodika on paigas ja andmevajadus täpselt määratletud. Kui Ü1 eelkontroll märkis AKI kooskõlastuse vajaduse, taotleb jurist selle nüüd (30–90 päeva) ja andmeid ei saada enne kooskõlastust. Andmed töödeldakse KuM keskkonnas või SA turvalises keskkonnas. AI aitab koostada töötlusskripte ja kvaliteedikontrolle andmekirjelduse põhjal; andmeid AI-le ei anta. Sisend: Andmeallikad (registrid, SA, küsitlused). Väljund: Andmeloa taotlus ja otsus (vajadusel AKI kooskõlastus), Andmestik, töötlusskriptid, kvaliteediraport. [AI-abi] AI aitab koostada skripte, kontrolle ja tekste; andmeid AI-le ei anta; tulemuse eest vastutab analüütik. Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_XK_AD</incoming>
+      <incoming>F_XVK_AD</incoming>
+      <outgoing>F_AD_XT1</outgoing>
+      <ioSpecification>
+        <dataInput id="AD_in_R05" name="Andmeallikad (registrid, SA, küsitlused)"/>
+        <dataOutput id="AD_out_R03" name="Andmeloa taotlus ja otsus (vajadusel AKI kooskõlastus)"/>
+        <dataOutput id="AD_out_R04" name="Andmestik, töötlusskriptid, kvaliteediraport"/>
+        <inputSet>
+          <dataInputRefs>AD_in_R05</dataInputRefs>
+        </inputSet>
+        <outputSet>
+          <dataOutputRefs>AD_out_R03</dataOutputRefs>
+          <dataOutputRefs>AD_out_R04</dataOutputRefs>
+        </outputSet>
+      </ioSpecification>
+      <dataInputAssociation id="DIA_R05"><sourceRef>R05</sourceRef><targetRef>AD_in_R05</targetRef></dataInputAssociation>
+      <dataOutputAssociation id="DOA_R03"><sourceRef>AD_out_R03</sourceRef><targetRef>R03</targetRef></dataOutputAssociation>
+      <dataOutputAssociation id="DOA_R04"><sourceRef>AD_out_R04</sourceRef><targetRef>R04</targetRef></dataOutputAssociation>
+    </task>
+    <exclusiveGateway id="XT1" name="Täisrada?" gatewayDirection="Diverging">
+      <incoming>F_AD_XT1</incoming>
+      <outgoing>F_XT1_VK</outgoing>
+      <outgoing>F_XT1_AA</outgoing>
+    </exclusiveGateway>
+    <task id="VK" name="Vahekontroll: andmed, töötlusskriptid, uuringuplaani osa B">
+      <documentation>Roll: Analüütik – teine analüütik (töö tegijast erinev isik). Täisrajal kontrollib teine analüütik enne analüüsi algust allikad, andmed, kvaliteediraporti, töötlusskriptid ja uuringuplaani osa B. Väljund: Kontrolli märkused. [KV4] Kvaliteedivärav: Vahekontroll enne analüüsi: andmed, skriptid, osa B (teine analüütik; täisrada). Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_XT1_VK</incoming>
+      <outgoing>F_VK_XVK</outgoing>
+      <ioSpecification>
+        <dataOutput id="VK_out_R06" name="Kontrolli märkused"/>
+        <inputSet>
+        </inputSet>
+        <outputSet>
+          <dataOutputRefs>VK_out_R06</dataOutputRefs>
+        </outputSet>
+      </ioSpecification>
+      <dataOutputAssociation id="DOA_R06"><sourceRef>VK_out_R06</sourceRef><targetRef>R06</targetRef></dataOutputAssociation>
+    </task>
+    <exclusiveGateway id="XVK" name="Korras?" gatewayDirection="Diverging">
+      <documentation>Otsustab teine analüütik.</documentation>
+      <incoming>F_VK_XVK</incoming>
+      <outgoing>F_XVK_AD</outgoing>
+      <outgoing>F_XVK_AA</outgoing>
+    </exclusiveGateway>
+    <task id="AA" name="Analüüsi andmeid, valideeri tulemused">
+      <documentation>Roll: Analüütik. AI aitab koostada analüüsiskripte; andmeid AI-le ei anta. SA mikroandmeid analüüsitakse SA keskkonnas. Väljund: Analüüsi tulemused (agregeeritud). [AI-abi] AI aitab koostada skripte, kontrolle ja tekste; andmeid AI-le ei anta; tulemuse eest vastutab analüütik. Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_XT1_AA</incoming>
+      <incoming>F_XVK_AA</incoming>
+      <incoming>F_XTF_AA</incoming>
+      <outgoing>F_AA_XT2</outgoing>
+      <ioSpecification>
+        <dataOutput id="AA_out_R07" name="Analüüsi tulemused (agregeeritud)"/>
+        <inputSet>
+        </inputSet>
+        <outputSet>
+          <dataOutputRefs>AA_out_R07</dataOutputRefs>
+        </outputSet>
+      </ioSpecification>
+      <dataOutputAssociation id="DOA_R07"><sourceRef>AA_out_R07</sourceRef><targetRef>R07</targetRef></dataOutputAssociation>
+    </task>
+    <exclusiveGateway id="XT2" name="Täisrada?" gatewayDirection="Diverging">
+      <incoming>F_AA_XT2</incoming>
+      <outgoing>F_XT2_TF</outgoing>
+      <outgoing>F_XT2_RP</outgoing>
+    </exclusiveGateway>
+    <task id="TF" name="Aruta vahetulemusi, otsusta ajakava ja ulatuse muudatused">
+      <documentation>Roll: Tellija (juhtrühm). Täisrajal jagab analüütik vahetulemusi tellija ja juhtrühmaga (vajadusel valdkonna esindajad). Juhtrühm otsustab ajakava ja ulatuse muudatused. Vaheetappe võib olla mitu. Väljund: Vahetulemused, juhtrühma otsused. Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_XT2_TF</incoming>
+      <outgoing>F_TF_XTF</outgoing>
+      <ioSpecification>
+        <dataOutput id="TF_out_R08" name="Vahetulemused, juhtrühma otsused"/>
+        <inputSet>
+        </inputSet>
+        <outputSet>
+          <dataOutputRefs>TF_out_R08</dataOutputRefs>
+        </outputSet>
+      </ioSpecification>
+      <dataOutputAssociation id="DOA_R08"><sourceRef>TF_out_R08</sourceRef><targetRef>R08</targetRef></dataOutputAssociation>
+    </task>
+    <exclusiveGateway id="XTF" name="Veel vaheetappe?" gatewayDirection="Diverging">
+      <incoming>F_TF_XTF</incoming>
+      <outgoing>F_XTF_RP</outgoing>
+      <outgoing>F_XTF_AA</outgoing>
+    </exclusiveGateway>
+    <task id="RP" name="Koosta raport, salvesta skriptid versioonihaldusse">
+      <documentation>Roll: Analüütik. AI aitab struktureerida ja toimetada teksti agregeeritud tulemuste põhjal. Analüüsiskriptid ja käivitusjuhend salvestatakse versioonihaldusse (vahelahendus: uuringu SharePointi kaust). Väljund: Analüüsi väljund (raport), Koodivaramu* (skriptid, versioonihaldus). [AI-abi] AI aitab koostada skripte, kontrolle ja tekste; andmeid AI-le ei anta; tulemuse eest vastutab analüütik. Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_XT2_RP</incoming>
+      <incoming>F_XTF_RP</incoming>
+      <incoming>F_XR_RP</incoming>
+      <incoming>F_XA_RP</incoming>
+      <outgoing>F_RP_RT</outgoing>
+      <ioSpecification>
+        <dataOutput id="RP_out_R09" name="Analüüsi väljund (raport)"/>
+        <dataOutput id="RP_out_R10" name="Koodivaramu* (skriptid, versioonihaldus)"/>
+        <inputSet>
+        </inputSet>
+        <outputSet>
+          <dataOutputRefs>RP_out_R09</dataOutputRefs>
+          <dataOutputRefs>RP_out_R10</dataOutputRefs>
+        </outputSet>
+      </ioSpecification>
+      <dataOutputAssociation id="DOA_R09"><sourceRef>RP_out_R09</sourceRef><targetRef>R09</targetRef></dataOutputAssociation>
+      <dataOutputAssociation id="DOA_R10"><sourceRef>RP_out_R10</sourceRef><targetRef>R10</targetRef></dataOutputAssociation>
+    </task>
+    <task id="RT" name="Retsenseeri kogu analüüsiahel ja tulemus">
+      <documentation>Roll: Analüütik – teine analüütik (töö tegijast erinev isik). Teine analüütik kontrollib enne tellijale esitamist kogu ahelat: andmed, skriptid, analüüs ja raport. Väljund: Kontrolli märkused. [KV5] Kvaliteedivärav: Retsensioon enne tellijale esitamist (teine analüütik). Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_RP_RT</incoming>
+      <outgoing>F_RT_XR</outgoing>
+      <ioSpecification>
+        <dataOutput id="RT_out_R11" name="Kontrolli märkused"/>
+        <inputSet>
+        </inputSet>
+        <outputSet>
+          <dataOutputRefs>RT_out_R11</dataOutputRefs>
+        </outputSet>
+      </ioSpecification>
+      <dataOutputAssociation id="DOA_R11"><sourceRef>RT_out_R11</sourceRef><targetRef>R11</targetRef></dataOutputAssociation>
+    </task>
+    <exclusiveGateway id="XR" name="Korras?" gatewayDirection="Diverging">
+      <documentation>Otsustab teine analüütik.</documentation>
+      <incoming>F_RT_XR</incoming>
+      <outgoing>F_XR_RP</outgoing>
+      <outgoing>F_XR_VV</outgoing>
+    </exclusiveGateway>
+    <task id="VV" name="Hinda tulemust, võta töö vastu">
+      <documentation>Roll: Tellija (juhtrühm). Tellija hindab tulemust osas A kokku lepitud vastuvõtukriteeriumide järgi; vajadusel kaasab valdkonna esindajad. Tagasisideringe võib olla mitu; need on tööplaani ajakavas. Tellijale antakse üle raport. Väljund: Vastuvõtuotsus. [KV6] Kvaliteedivärav: Tulemuse vastuvõtt (tellija). Töövoo osa: Majasisene analüüs (A1).</documentation>
+      <incoming>F_XR_VV</incoming>
+      <outgoing>F_VV_XA</outgoing>
+      <ioSpecification>
+        <dataOutput id="VV_out_R12" name="Vastuvõtuotsus"/>
+        <inputSet>
+        </inputSet>
+        <outputSet>
+          <dataOutputRefs>VV_out_R12</dataOutputRefs>
+        </outputSet>
+      </ioSpecification>
+      <dataOutputAssociation id="DOA_R12"><sourceRef>VV_out_R12</sourceRef><targetRef>R12</targetRef></dataOutputAssociation>
+    </task>
+    <exclusiveGateway id="XA" name="Vastu võetud?" gatewayDirection="Diverging">
+      <incoming>F_VV_XA</incoming>
+      <outgoing>F_XA_RP</outgoing>
+      <outgoing>F_XA_E</outgoing>
+    </exclusiveGateway>
+    <endEvent id="E" name="Jätkub: Ü2 pakett, avaldamine ja sulgemine (joonis Ü2)">
+      <incoming>F_XA_E</incoming>
+    </endEvent>
+    <sequenceFlow id="F_S_UP" sourceRef="S" targetRef="UP"/>
+    <sequenceFlow id="F_UP_TK" sourceRef="UP" targetRef="TK"/>
+    <sequenceFlow id="F_TK_XK" sourceRef="TK" targetRef="XK"/>
+    <sequenceFlow id="F_XK_UP" name="Ei" sourceRef="XK" targetRef="UP"/>
+    <sequenceFlow id="F_XK_AD" name="Jah" sourceRef="XK" targetRef="AD"/>
+    <sequenceFlow id="F_AD_XT1" sourceRef="AD" targetRef="XT1"/>
+    <sequenceFlow id="F_XT1_VK" name="Jah" sourceRef="XT1" targetRef="VK"/>
+    <sequenceFlow id="F_XT1_AA" name="Kiire rada" sourceRef="XT1" targetRef="AA"/>
+    <sequenceFlow id="F_VK_XVK" sourceRef="VK" targetRef="XVK"/>
+    <sequenceFlow id="F_XVK_AD" name="Ei" sourceRef="XVK" targetRef="AD"/>
+    <sequenceFlow id="F_XVK_AA" name="Jah" sourceRef="XVK" targetRef="AA"/>
+    <sequenceFlow id="F_AA_XT2" sourceRef="AA" targetRef="XT2"/>
+    <sequenceFlow id="F_XT2_TF" name="Jah" sourceRef="XT2" targetRef="TF"/>
+    <sequenceFlow id="F_XT2_RP" name="Kiire rada" sourceRef="XT2" targetRef="RP"/>
+    <sequenceFlow id="F_TF_XTF" sourceRef="TF" targetRef="XTF"/>
+    <sequenceFlow id="F_XTF_RP" name="Ei" sourceRef="XTF" targetRef="RP"/>
+    <sequenceFlow id="F_XTF_AA" name="Jah – järgmine vaheetapp" sourceRef="XTF" targetRef="AA"/>
+    <sequenceFlow id="F_RP_RT" sourceRef="RP" targetRef="RT"/>
+    <sequenceFlow id="F_RT_XR" sourceRef="RT" targetRef="XR"/>
+    <sequenceFlow id="F_XR_RP" name="Ei – paranda" sourceRef="XR" targetRef="RP"/>
+    <sequenceFlow id="F_XR_VV" name="Jah" sourceRef="XR" targetRef="VV"/>
+    <sequenceFlow id="F_VV_XA" sourceRef="VV" targetRef="XA"/>
+    <sequenceFlow id="F_XA_RP" name="Ei – paranda" sourceRef="XA" targetRef="RP"/>
+    <sequenceFlow id="F_XA_E" name="Jah" sourceRef="XA" targetRef="E"/>
+    <textAnnotation id="NAI"><text>AI ei töötle andmeid: AI aitab kirjutada skripte, andmeid töödeldakse skriptiga KuM-i või SA keskkonnas.</text></textAnnotation>
+    <association id="Assoc_NAI" sourceRef="NAI" targetRef="AA" associationDirection="None"/>
+    <group id="Grp_Vahekontroll" categoryValueRef="CV_Grp_Vahekontroll"/>
+    <group id="Grp_Retsensioon" categoryValueRef="CV_Grp_Retsensioon"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_A1_MajasiseneAnaluus" name="A1. Majasisene analüüs (TO-BE, tase 1)">
+    <bpmndi:BPMNPlane id="Plane_Process_A1_MajasiseneAnaluus" bpmnElement="Collab_Process_A1_MajasiseneAnaluus">
+      <bpmndi:BPMNShape id="Pool_Process_A1_MajasiseneAnaluus_di" bpmnElement="Pool_Process_A1_MajasiseneAnaluus" isHorizontal="true"><dc:Bounds x="36" y="182" width="3274" height="520"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_TELLIJA_di" bpmnElement="L_TELLIJA" isHorizontal="true"><dc:Bounds x="72" y="182" width="3238" height="250"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_ANALYYTIK_di" bpmnElement="L_ANALYYTIK" isHorizontal="true"><dc:Bounds x="72" y="432" width="3238" height="270"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S"><dc:Bounds x="249" y="552" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="196" y="590" width="140" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UP_di" bpmnElement="UP"><dc:Bounds x="382" y="534" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TK_di" bpmnElement="TK"><dc:Bounds x="382" y="274" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="XK_di" bpmnElement="XK" isMarkerVisible="true"><dc:Bounds x="611" y="286" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="571" y="252" width="126" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AD_di" bpmnElement="AD"><dc:Bounds x="750" y="534" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="XT1_di" bpmnElement="XT1" isMarkerVisible="true"><dc:Bounds x="979" y="546" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="855" y="612" width="128" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="VK_di" bpmnElement="VK"><dc:Bounds x="1118" y="534" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="XVK_di" bpmnElement="XVK" isMarkerVisible="true"><dc:Bounds x="1347" y="546" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="1307" y="512" width="126" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AA_di" bpmnElement="AA"><dc:Bounds x="1486" y="534" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="XT2_di" bpmnElement="XT2" isMarkerVisible="true"><dc:Bounds x="1715" y="546" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="1591" y="612" width="128" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TF_di" bpmnElement="TF"><dc:Bounds x="1854" y="274" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="XTF_di" bpmnElement="XTF" isMarkerVisible="true"><dc:Bounds x="2083" y="286" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="2043" y="252" width="126" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RP_di" bpmnElement="RP"><dc:Bounds x="2222" y="534" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RT_di" bpmnElement="RT"><dc:Bounds x="2406" y="534" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="XR_di" bpmnElement="XR" isMarkerVisible="true"><dc:Bounds x="2635" y="546" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="2595" y="512" width="126" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="VV_di" bpmnElement="VV"><dc:Bounds x="2774" y="274" width="136" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="XA_di" bpmnElement="XA" isMarkerVisible="true"><dc:Bounds x="3003" y="286" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="2963" y="252" width="126" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_di" bpmnElement="E"><dc:Bounds x="3193" y="552" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="3140" y="590" width="140" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R01_di" bpmnElement="R01"><dc:Bounds x="401" y="618" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="374" y="648" width="76" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R02_di" bpmnElement="R02"><dc:Bounds x="477" y="618" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="450" y="648" width="76" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R03_di" bpmnElement="R03"><dc:Bounds x="769" y="492" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="742" y="452" width="76" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R04_di" bpmnElement="R04"><dc:Bounds x="845" y="492" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="818" y="452" width="76" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R05_di" bpmnElement="R05"><dc:Bounds x="765" y="618" width="30" height="26"/><bpmndi:BPMNLabel><dc:Bounds x="742" y="646" width="76" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R06_di" bpmnElement="R06"><dc:Bounds x="1175" y="618" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="1116" y="648" width="140" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R07_di" bpmnElement="R07"><dc:Bounds x="1543" y="492" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="1484" y="452" width="140" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R08_di" bpmnElement="R08"><dc:Bounds x="1911" y="232" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="1852" y="192" width="140" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R09_di" bpmnElement="R09"><dc:Bounds x="2241" y="492" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="2214" y="452" width="76" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R10_di" bpmnElement="R10"><dc:Bounds x="2237" y="618" width="30" height="26"/><bpmndi:BPMNLabel><dc:Bounds x="2214" y="646" width="76" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R11_di" bpmnElement="R11"><dc:Bounds x="2463" y="618" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="2404" y="648" width="140" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R12_di" bpmnElement="R12"><dc:Bounds x="2831" y="232" width="22" height="28"/><bpmndi:BPMNLabel><dc:Bounds x="2772" y="192" width="140" height="38"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Grp_Vahekontroll_di" bpmnElement="Grp_Vahekontroll"><dc:Bounds x="1100" y="440" width="356" height="254"/><bpmndi:BPMNLabel><dc:Bounds x="1108" y="444" width="260" height="18"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Grp_Retsensioon_di" bpmnElement="Grp_Retsensioon"><dc:Bounds x="2388" y="440" width="356" height="254"/><bpmndi:BPMNLabel><dc:Bounds x="2396" y="444" width="260" height="18"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NAI_di" bpmnElement="NAI"><dc:Bounds x="1278" y="332" width="230" height="52"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_S_UP_di" bpmnElement="F_S_UP"><di:waypoint x="283" y="569"/><di:waypoint x="382" y="569"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_UP_TK_di" bpmnElement="F_UP_TK"><di:waypoint x="450" y="534"/><di:waypoint x="450" y="344"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_TK_XK_di" bpmnElement="F_TK_XK"><di:waypoint x="518" y="309"/><di:waypoint x="611" y="309"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XK_UP_di" bpmnElement="F_XK_UP"><di:waypoint x="634" y="332"/><di:waypoint x="634" y="569"/><di:waypoint x="518" y="569"/><bpmndi:BPMNLabel><dc:Bounds x="642" y="338" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XK_AD_di" bpmnElement="F_XK_AD"><di:waypoint x="657" y="309"/><di:waypoint x="714" y="309"/><di:waypoint x="714" y="569"/><di:waypoint x="750" y="569"/><bpmndi:BPMNLabel><dc:Bounds x="663" y="289" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_AD_XT1_di" bpmnElement="F_AD_XT1"><di:waypoint x="886" y="569"/><di:waypoint x="979" y="569"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XT1_VK_di" bpmnElement="F_XT1_VK"><di:waypoint x="1025" y="569"/><di:waypoint x="1118" y="569"/><bpmndi:BPMNLabel><dc:Bounds x="1031" y="549" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XT1_AA_di" bpmnElement="F_XT1_AA"><di:waypoint x="1002" y="546"/><di:waypoint x="1002" y="397"/><di:waypoint x="1520" y="397"/><di:waypoint x="1520" y="534"/><bpmndi:BPMNLabel><dc:Bounds x="1010" y="474" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_VK_XVK_di" bpmnElement="F_VK_XVK"><di:waypoint x="1254" y="569"/><di:waypoint x="1347" y="569"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XVK_AD_di" bpmnElement="F_XVK_AD"><di:waypoint x="1370" y="592"/><di:waypoint x="1370" y="690"/><di:waypoint x="818" y="690"/><di:waypoint x="818" y="604"/><bpmndi:BPMNLabel><dc:Bounds x="1378" y="598" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XVK_AA_di" bpmnElement="F_XVK_AA"><di:waypoint x="1393" y="569"/><di:waypoint x="1486" y="569"/><bpmndi:BPMNLabel><dc:Bounds x="1399" y="549" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_AA_XT2_di" bpmnElement="F_AA_XT2"><di:waypoint x="1622" y="569"/><di:waypoint x="1715" y="569"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XT2_TF_di" bpmnElement="F_XT2_TF"><di:waypoint x="1738" y="546"/><di:waypoint x="1738" y="309"/><di:waypoint x="1854" y="309"/><bpmndi:BPMNLabel><dc:Bounds x="1746" y="514" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XT2_RP_di" bpmnElement="F_XT2_RP"><di:waypoint x="1761" y="569"/><di:waypoint x="2222" y="569"/><bpmndi:BPMNLabel><dc:Bounds x="1767" y="549" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_TF_XTF_di" bpmnElement="F_TF_XTF"><di:waypoint x="1990" y="309"/><di:waypoint x="2083" y="309"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XTF_RP_di" bpmnElement="F_XTF_RP"><di:waypoint x="2129" y="309"/><di:waypoint x="2290" y="309"/><di:waypoint x="2290" y="534"/><bpmndi:BPMNLabel><dc:Bounds x="2135" y="289" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XTF_AA_di" bpmnElement="F_XTF_AA"><di:waypoint x="2106" y="286"/><di:waypoint x="2106" y="198"/><di:waypoint x="1578" y="198"/><di:waypoint x="1578" y="534"/><bpmndi:BPMNLabel><dc:Bounds x="2114" y="248" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_RP_RT_di" bpmnElement="F_RP_RT"><di:waypoint x="2358" y="569"/><di:waypoint x="2406" y="569"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_RT_XR_di" bpmnElement="F_RT_XR"><di:waypoint x="2542" y="569"/><di:waypoint x="2635" y="569"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XR_RP_di" bpmnElement="F_XR_RP"><di:waypoint x="2658" y="592"/><di:waypoint x="2658" y="690"/><di:waypoint x="2290" y="690"/><di:waypoint x="2290" y="604"/><bpmndi:BPMNLabel><dc:Bounds x="2666" y="598" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XR_VV_di" bpmnElement="F_XR_VV"><di:waypoint x="2681" y="569"/><di:waypoint x="2750" y="569"/><di:waypoint x="2750" y="309"/><di:waypoint x="2774" y="309"/><bpmndi:BPMNLabel><dc:Bounds x="2687" y="549" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_VV_XA_di" bpmnElement="F_VV_XA"><di:waypoint x="2910" y="309"/><di:waypoint x="3003" y="309"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XA_RP_di" bpmnElement="F_XA_RP"><di:waypoint x="3026" y="286"/><di:waypoint x="3026" y="198"/><di:waypoint x="2320" y="198"/><di:waypoint x="2320" y="309"/><di:waypoint x="2320" y="534"/><bpmndi:BPMNLabel><dc:Bounds x="3034" y="248" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_XA_E_di" bpmnElement="F_XA_E"><di:waypoint x="3049" y="309"/><di:waypoint x="3118" y="309"/><di:waypoint x="3118" y="569"/><di:waypoint x="3193" y="569"/><bpmndi:BPMNLabel><dc:Bounds x="3055" y="289" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_R01_di" bpmnElement="DIA_R01"><di:waypoint x="412" y="618"/><di:waypoint x="412" y="604"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R02_di" bpmnElement="DOA_R02"><di:waypoint x="488" y="604"/><di:waypoint x="488" y="618"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R03_di" bpmnElement="DOA_R03"><di:waypoint x="780" y="534"/><di:waypoint x="780" y="520"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R04_di" bpmnElement="DOA_R04"><di:waypoint x="856" y="534"/><di:waypoint x="856" y="520"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_R05_di" bpmnElement="DIA_R05"><di:waypoint x="780" y="618"/><di:waypoint x="780" y="604"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R06_di" bpmnElement="DOA_R06"><di:waypoint x="1186" y="604"/><di:waypoint x="1186" y="618"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R07_di" bpmnElement="DOA_R07"><di:waypoint x="1554" y="534"/><di:waypoint x="1554" y="520"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R08_di" bpmnElement="DOA_R08"><di:waypoint x="1922" y="274"/><di:waypoint x="1922" y="260"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R09_di" bpmnElement="DOA_R09"><di:waypoint x="2252" y="534"/><di:waypoint x="2252" y="520"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R10_di" bpmnElement="DOA_R10"><di:waypoint x="2252" y="604"/><di:waypoint x="2252" y="618"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R11_di" bpmnElement="DOA_R11"><di:waypoint x="2474" y="604"/><di:waypoint x="2474" y="618"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_R12_di" bpmnElement="DOA_R12"><di:waypoint x="2842" y="274"/><di:waypoint x="2842" y="260"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_NAI_di" bpmnElement="Assoc_NAI"><di:waypoint x="1378" y="384"/><di:waypoint x="1604" y="534"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
